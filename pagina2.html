@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Surpresa</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url("fundo1.jfif") no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+    audio {
+      display: none;
+    }
+    .seta {
+      font-size: 50px;
+      color: white;
+      margin-bottom: 20px;
+      animation: bounce 1s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .texto {
+      color: white;
+      margin-bottom: 10px;
+    }
+    #cora {
+      font-size: 80px;
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #drag {
+      width: 150px;
+      cursor: grab;
+      margin-bottom: 60px;
+    }
+    .oculto {
+      display: none;
+      text-align: center;
+      color: gold;
+      font-size: 28px;
+    }
+    .fotos img {
+      width: 200px;
+      margin: 10px;
+      border-radius: 12px;
+    }
+    .btnCoracao {
+      font-size: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .mensagemSecreta {
+      display: none;
+      margin-top: 20px;
+      font-size: 24px;
+      color: pink;
+    }
+  </style>
+</head>
+<body>
+  <audio id="musica" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="texto">Arraste até o coração ❤️</div>
+  <div class="seta">⬆️</div>
+  <div id="cora">❤️</div>
+  <img src="foto1.jpeg" id="drag" draggable="true">
+
+  <div class="oculto" id="surpresa">
+    <div class="fotos">
+      <img src="foto1.jpeg">
+      <img src="foto2.jpg">
+    </div>
+    <h2>TE AMO RAIO DE SOL ☀️</h2>
+    <button class="btnCoracao" onclick="mostrarMsg()">❤️</button>
+    <p class="mensagemSecreta" id="msgSecreta">Você foi a melhor coisa que me aconteceu 💖</p>
+  </div>
+
+  <script>
+    const drag = document.getElementById("drag");
+    const cora = document.getElementById("cora");
+    const surpresa = document.getElementById("surpresa");
+
+    drag.addEventListener("dragend", () => {
+      surpresa.style.display = "block";
+      explodirCoracoes();
+      drag.style.display = "none";
+    });
+
+    function explodirCoracoes() {
+      for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.style.position = "absolute";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        heart.style.fontSize = (20 + Math.random() * 30) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }
+    }
+
+    function mostrarMsg() {
+      document.getElementById("msgSecreta").style.display = "block";
+    }
+  </script>
+</body>
+</html>
